@@ -4,19 +4,25 @@ using UnityEngine;
 
 namespace Game.Scripts
 {
-    public class Door : MonoBehaviour
+    public class Door : MonoBehaviour, IInteractable, ILockable
     {
         [SerializeField] private Transform hinge;
         [SerializeField] private float openDoorAngle = -90f; // this to control how far the door swings open
         [SerializeField] private float openDoorTime = 0.6f; // The time it takes for the door to open
+        [SerializeField] private bool isLocked = false;// will be used for locked doors
+        public bool IsLocked => isLocked; //is door locked, other scripts can read it but only the door can make the chnage.
 
         public event Action Opened; //this is needed when the door starts to open
         public bool IsOpen { get; private set; } //Reads if the doors is open
         private bool isMoving; // true while opening the door
+        //public bool Islocked => isLocked; 
 
         private void OnTriggerEnter(Collider other)
         {
             if(!other.CompareTag("Player"))
+                return;
+            
+            if (isLocked)
                 return;
 
             Open();
@@ -56,6 +62,34 @@ namespace Game.Scripts
             
             IsOpen = true;
             isMoving = false;
+        }
+
+        
+        public bool CanInteract => isLocked; // icon prompt will show if the door is locked
+
+        public string PromptText => GameManager.Instance.Inventory.Contains(ItemType.Key, 1) // If door is locked shows icon else show a different icon or prompt
+            ? "Hold E to unlock"
+            : "Locked - find a key";
+
+        //Need this after added it to the iinteractable script 
+        public void Interact()
+        {
+            Debug.Log("Door is locked");
+        }
+
+        public bool TryUnlock()
+        {
+            if (!isLocked) //if not unlocked door is still locked
+                return false;
+            
+            if(!GameManager.Instance.Inventory.TryRemove(ItemType.Key, 1)) //if no key on player door will not unlock
+                return false;
+            
+            isLocked = false;
+            Debug.Log("Door is unlocked");
+
+            Open();
+            return true;
         }
     }
 }

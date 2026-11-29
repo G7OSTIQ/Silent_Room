@@ -6,6 +6,7 @@ namespace Game.Scripts
     {
         [SerializeField] private ItemType itemToGive = ItemType.Key;
         public string PromptUi => "Pick up" + itemToGive; //Shows which items will the drawer give, like key or survivial kit
+        public bool CanInteract => true;
 
         public string PromptText { get; }
 

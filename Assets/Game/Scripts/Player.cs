@@ -49,5 +49,11 @@ namespace Game.Scripts
             Debug.Log("E was pressed");
             interaction.Interact();
         }
+
+        private void OnUnlock(InputValue value)
+        {
+            Debug.Log("Unlock input"); 
+            interaction.Unlock();
+        }
     }
 }

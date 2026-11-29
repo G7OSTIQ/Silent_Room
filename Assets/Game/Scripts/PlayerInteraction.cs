@@ -41,8 +41,13 @@ namespace Game.Scripts
             if (!Physics.Raycast(playerCamera.position, playerCamera.forward, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
                 return null;
             // if player is looking at something and it is interactable then player can interact
-            if(hit.collider.TryGetComponent(out IInteractable interactable))
-                return interactable; 
+            //if(hit.collider.TryGetComponent(out IInteractable interactable))
+                //return interactable; 
+            
+            IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>(); 
+            
+            if (interactable != null && interactable.CanInteract) //if object is interatable can it be used right now?
+                return interactable;
             
             return null; //player looks at something, but it's not interactable like a wall
         }
@@ -56,6 +61,15 @@ namespace Game.Scripts
                 return;
 
             CurrentTarget.Interact();
+        }
+
+        public void Unlock()
+        {
+            Debug.Log("Trying to unlock: " + CurrentTarget);
+            if (CurrentTarget is ILockable lockable)
+            {
+                lockable.TryUnlock();
+            }
         }
     }
 }

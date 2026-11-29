@@ -8,13 +8,15 @@ namespace Game.Scripts
     public class Drawer :  MonoBehaviour, IInteractable
     {
         [SerializeField] public bool hasItem = true;
-        [SerializeField] private Item item;
+        //[SerializeField] private Item item;
+        [SerializeField] private ItemType item = ItemType.Key;
         [SerializeField] private float openDistance = 0.4f; // Animation how far it will slide
         [SerializeField] private float openTime = 0.5f; //How long it takes to slide;
         
         private Vector3 closePosition; //drawer is when closed
         private Vector3 openPosition;   //drawer when it's open
         private bool isMoving;          // bool to make sure it's sliding , so player interaction is ignored
+        public bool CanInteract => true; //Drawers will always bee interactable so it's set to true
 
 
         public bool IsOpened { get; private set; } //everyone can read if it's open but only the drawer can change it as in if it has something or not
@@ -98,7 +100,7 @@ namespace Game.Scripts
             
 
             //Give the item to the player
-            // GameManager.Instance.Inventory.TryAdd(item, 1);
+            GameManager.Instance.Inventory.TryAdd(item, 1);
             Debug.Log("Found a" + item); // tells what the item is
 
             hasItem = false; //when player already opened it, it would give another item
@@ -110,7 +112,7 @@ namespace Game.Scripts
         public void SetContents(ItemType itemType) //Put an item in the drawer
         {
             hasItem = true;
-            // item = itemType;
+            item = itemType;
         }
 
         public void SetEmpty()// make the drawer empty
