@@ -19,6 +19,8 @@ namespace Game.Scripts
 
         public bool IsOpened { get; private set; } //everyone can read if it's open but only the drawer can change it as in if it has something or not
 
+        public string PromptText => IsOpened ? "Close drawer" : "Open drawer"; // This means "Close drawer" if it's open, "Open drawer" if it's closed 
+
         private void Awake()
         {
             closePosition = transform.localPosition; // localposition means position is compared to the parent which is the Cabinet

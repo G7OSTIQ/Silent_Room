@@ -38,7 +38,7 @@ namespace Game.Scripts
         {
             
             //if player is looking at something and nothing is being detected within reach then there's no target to interact
-            if (!Physics.Raycast(playerCamera.position, playerCamera.forward, out RaycastHit hit, interactDistance))
+            if (!Physics.Raycast(playerCamera.position, playerCamera.forward, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
                 return null;
             // if player is looking at something and it is interactable then player can interact
             if(hit.collider.TryGetComponent(out IInteractable interactable))

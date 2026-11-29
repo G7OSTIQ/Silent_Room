@@ -11,6 +11,7 @@ namespace Game.Scripts
         
         private PanelRenderer panelRenderer;
         private Label UiLabel;
+        private IInteractable currentTarget; // What is the player looking right now
 
         private void Awake()
         {
@@ -46,6 +47,8 @@ namespace Game.Scripts
 
         private void OnTargetChanged(IInteractable target) //Calls the bell when the player is looking at something new (or nothing)
         {
+            currentTarget = target; 
+            
             if (target != null)
                 Show();
             else
@@ -69,6 +72,14 @@ namespace Game.Scripts
                 return;
             
             UiLabel.style.display = DisplayStyle.None; // make is hide
+        }
+
+        private void Update()
+        {
+            if(currentTarget == null || UiLabel == null)
+                return;
+
+            UiLabel.text = "[E]" + currentTarget.PromptText;
         }
         
         
