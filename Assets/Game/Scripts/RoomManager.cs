@@ -13,11 +13,13 @@ namespace Game.Scripts
         private Room currentRoom; //The room that the player is in right now
         private readonly Queue<Room> activeRooms = new Queue<Room>();
         public int RoomCount { get; private set; } // for the score
+        [SerializeField] private float lockedDoorChance = 1f;// 0 never 1 means always
         public event Action<int> RoomCountChanged;
 
         private void Start() //currect room will be in the scene
         {
             currentRoom = startRoom;
+            startRoom.Setup(false);// never make the first door locked for now
             
             RoomCount = 1; //player starts in room 1
             RoomCountChanged?.Invoke(RoomCount);
@@ -43,6 +45,8 @@ namespace Game.Scripts
             Room prefab = roomPrefabs[index];
             Room newRoom = Instantiate(prefab, currentRoom.ExitPoint.position, currentRoom.ExitPoint.rotation);
             //When new room spawn and player is in this room the new room is now the current room.
+            bool lockExit = Random.value < lockedDoorChance;
+            newRoom.Setup(lockExit);
             currentRoom = newRoom;
             ListenToExitDoor(currentRoom);
             activeRooms.Enqueue(newRoom);// add the room to the back of the line
