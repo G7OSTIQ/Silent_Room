@@ -16,28 +16,80 @@ namespace Game.Scripts
         public bool IsOpen { get; private set; } //Reads if the doors is open
         private bool isMoving; // true while opening the door
         //public bool Islocked => isLocked; 
+        private bool forceClosed; //when true the door is closed for good(for deleted rooms)
+        private Quaternion closedRotation; //Quaternion are needed for rotations
+        private Quaternion openRotation;
+
+        private void Awake()
+        {
+            closedRotation = hinge.localRotation;
+            openRotation = closedRotation * Quaternion.Euler(0f, openDoorAngle, 0f);
+        }
 
         private void OnTriggerEnter(Collider other)
         {
             if(!other.CompareTag("Player"))
                 return;
             
-            if (isLocked)
+            if (isLocked || forceClosed) //the doors will not open by them selfs
                 return;
 
             Open();
         }
+        
+        private void OnTriggerExit(Collider other)
+        {
+            if(!other.CompareTag("Player"))
+                return;
+            
+            if (forceClosed) 
+                return;
+            
+            Vector3 playerfromDoor = transform.InverseTransformPoint(other.transform.position);
+
+           /* if (playerfromDoor.z > 0f)
+                Seal(); */
+        }
 
         public void Open()
         {
-            if (IsOpen || isMoving) //if it's opeen or already opened do nothing else
+            if (IsOpen || forceClosed) //if it's opeen or already opened do nothing else
                 return;
 
-            StartCoroutine(OpenRoutine()); // don't forget to set the metiod for this 
+            IsOpen = true;
+            Opened?.Invoke();
+            StopAllCoroutines();
+            StartCoroutine(SwingRoutine(hinge.localRotation, openRotation));
+            
+            //StartCoroutine(OpenRoutine()); // don't forget to set the metiod for this 
+        }
 
-           
+        public void Seal()
+        {
+            forceClosed = true;
+            IsOpen = false;
+            
+            StopAllCoroutines();
+            StartCoroutine(SwingRoutine(hinge.localRotation, closedRotation));
         }
         
+        private IEnumerator SwingRoutine(Quaternion from, Quaternion to)
+        {
+            float timePassed = 0f;
+
+            while (timePassed < openDoorTime)
+            {
+                timePassed += Time.deltaTime;
+                float t = timePassed / openDoorTime;   // this means 0 = closed and 1 = open honselty I could use a bool
+
+                hinge.localRotation = Quaternion.Slerp(from, to, t);
+                yield return null;                    //Slerp is lerp but used for rotations
+            }
+
+            hinge.localRotation = to;   // Stops the animation once it's fully opened
+        }
+        
+        /*
         private IEnumerator OpenRoutine()
         {
             isMoving = true;
@@ -63,7 +115,7 @@ namespace Game.Scripts
             IsOpen = true;
             isMoving = false;
         }
-
+        */
         
         public bool CanInteract => isLocked; // icon prompt will show if the door is locked
 
@@ -88,6 +140,7 @@ namespace Game.Scripts
             isLocked = false;
             Debug.Log("Door is unlocked");
 
+            isLocked = false;
             Open();
             return true;
         }
