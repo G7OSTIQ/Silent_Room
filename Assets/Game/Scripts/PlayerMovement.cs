@@ -54,6 +54,18 @@ namespace Game.Scripts
             
             playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
         }
+        
+        public void SetCanMove(bool value)
+        {
+            CanMove = value;
+            
+            if (!value)
+                direction = Vector2.zero;
+        }
+        public void SetCanLook(bool value)
+        {
+            CanLook = value;
+        }
     }
 }
 

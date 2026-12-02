@@ -8,6 +8,7 @@ namespace Game.Scripts
     [RequireComponent(typeof(PlayerMovement))]
     [RequireComponent(typeof(PlayerInteraction))]
     [RequireComponent(typeof(PlayerHealth))]
+    [RequireComponent(typeof(PlayerHiding))]
     public class Player : MonoBehaviour
     {
         
@@ -15,6 +16,7 @@ namespace Game.Scripts
         private PlayerMovement movement;
         private PlayerInteraction interaction;
         private PlayerHealth health;
+        private PlayerHiding hiding;
        
 
         private void Awake()
@@ -22,6 +24,7 @@ namespace Game.Scripts
             movement = GetComponent<PlayerMovement>();
             interaction = GetComponent<PlayerInteraction>();
             health = GetComponent<PlayerHealth>();
+            hiding = GetComponent<PlayerHiding>();
             
         }
         
@@ -37,7 +40,14 @@ namespace Game.Scripts
         // when WASD is pressed
         private void OnMove(InputValue value)
         {
+            /*
             var input = value.Get<Vector2>();
+            movement.Move(input); */
+            
+            Vector2 input = value.Get<Vector2>();
+            if (hiding.IsHiding && input.y > 0.5f)// if player presses forward key meaning W they move out
+                hiding.Leave();
+
             movement.Move(input);
         }
         
