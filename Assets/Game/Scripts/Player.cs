@@ -7,18 +7,21 @@ namespace Game.Scripts
     [RequireComponent(typeof(PlayerInput))]
     [RequireComponent(typeof(PlayerMovement))]
     [RequireComponent(typeof(PlayerInteraction))]
+    [RequireComponent(typeof(PlayerHealth))]
     public class Player : MonoBehaviour
     {
         
         // A reference to the components attached
         private PlayerMovement movement;
         private PlayerInteraction interaction;
+        private PlayerHealth health;
        
 
         private void Awake()
         {
             movement = GetComponent<PlayerMovement>();
             interaction = GetComponent<PlayerInteraction>();
+            health = GetComponent<PlayerHealth>();
             
         }
         
@@ -54,6 +57,11 @@ namespace Game.Scripts
         {
             Debug.Log("Unlock input"); 
             interaction.Unlock();
+        }
+        
+        private void OnUseKit(InputValue value)
+        {
+            health.TryUseSurvivalKit();
         }
     }
 }

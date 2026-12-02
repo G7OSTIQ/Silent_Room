@@ -105,6 +105,16 @@
                     "interactions": "Hold(duration=1)",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "UseKit",
+                    "type": "Button",
+                    "id": "052987c1-9ec6-4537-8784-c0efbb7f120d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -501,6 +511,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Unlock",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "23cf248e-c093-4090-b1bf-2bbf9a68b6da",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "UseKit",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
