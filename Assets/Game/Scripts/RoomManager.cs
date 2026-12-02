@@ -13,12 +13,14 @@ namespace Game.Scripts
         private Room currentRoom; //The room that the player is in right now
         private readonly Queue<Room> activeRooms = new Queue<Room>();
         public int RoomCount { get; private set; } // for the score
-        [SerializeField] private float lockedDoorChance = 1f;// 0 never 1 means always
+        [SerializeField] private float lockedDoorChance = 0.3f;// 0 never 1 means always
+        public event Action RoomSpawned;
         public event Action<int> RoomCountChanged;
 
         private void Start() //currect room will be in the scene
         {
             currentRoom = startRoom;
+            activeRooms.Enqueue(startRoom);
             startRoom.Setup(false);// never make the first door locked for now
             
             RoomCount = 1; //player starts in room 1
@@ -46,6 +48,7 @@ namespace Game.Scripts
             Room newRoom = Instantiate(prefab, currentRoom.ExitPoint.position, currentRoom.ExitPoint.rotation);
             //When new room spawn and player is in this room the new room is now the current room.
             bool lockExit = Random.value < lockedDoorChance;
+            Debug.Log("Locked? " + lockExit + " | chance = " + lockedDoorChance);   // TEST
             newRoom.Setup(lockExit);
             currentRoom = newRoom;
             ListenToExitDoor(currentRoom);
@@ -53,8 +56,8 @@ namespace Game.Scripts
 
             RoomCount++;
             RoomCountChanged?.Invoke(RoomCount);
-            Debug.Log("Spawned: " + newRoom.name);
-
+            
+            RoomSpawned?.Invoke();
             RemoveOldRooms();
         }
 
@@ -83,6 +86,25 @@ namespace Game.Scripts
             Room newOldestRoom = activeRooms.Peek();
             newOldestRoom.ExitDoor.Seal();
             */
+        }
+        
+        public List<Vector3> GetCreaturePath(int roomsBehindPlayer, float height)
+        {
+            Room[] rooms = activeRooms.ToArray();
+            
+            int playerRoomIndex = rooms.Length - 2;
+            int startIndex = Mathf.Max(0, playerRoomIndex - roomsBehindPlayer);
+
+            List<Vector3> path = new List<Vector3>();
+            Vector3 up = Vector3.up * height;
+            
+            path.Add(rooms[startIndex].transform.position + up);
+            for (int i = startIndex; i < rooms.Length; i++)
+            {
+                path.Add(rooms[i].ExitPoint.position + up);
+            }
+
+            return path;
         }
     }
 }

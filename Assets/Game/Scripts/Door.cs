@@ -73,12 +73,12 @@ namespace Game.Scripts
             StartCoroutine(SwingRoutine(hinge.localRotation, closedRotation));
         }
 
-        public void Lock()
+        public void Lock(bool locked)
         {
-            if (IsLocked || forceClosed)
+            if (IsOpen || forceClosed)
                 return;
 
-            isLocked = true;
+            isLocked = locked;
         }
         
         private IEnumerator SwingRoutine(Quaternion from, Quaternion to)

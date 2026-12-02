@@ -30,6 +30,11 @@ namespace Game.Scripts
         {
             bool drawerHoldKey = itemSpawner != null && itemSpawner.HasDrawers; //room be locked if key is in drawer
 
+            lockExit = lockExit && drawerHoldKey;
+            
+            exitDoor.Lock(lockExit);
+            
+            /*
             if (lockExit && drawerHoldKey)
             {
                 exitDoor.Lock();
@@ -38,6 +43,7 @@ namespace Game.Scripts
             {
                 lockExit = false;
             }
+            */
             
             if(itemSpawner != null)
                 itemSpawner.FillDrawers(lockExit);
