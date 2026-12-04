@@ -33,6 +33,37 @@ Transform:
   - {fileID: 2702962752453329235}
   m_Father: {fileID: 2234625491823029686}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1 &523758729993988371
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 167389043007727545}
+  m_Layer: 0
+  m_Name: StartPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &167389043007727545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523758729993988371}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -1.19}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2234625491823029686}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &882381571800422669
 GameObject:
   m_ObjectHideFlags: 0
@@ -1454,6 +1485,7 @@ Transform:
   - {fileID: 8236521133112992086}
   - {fileID: 3321024232828397242}
   - {fileID: 8766827349473158337}
+  - {fileID: 167389043007727545}
   - {fileID: 1045695460527582603}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1470,6 +1502,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Room
   exitPoint: {fileID: 1045695460527582603}
+  path:
+  - {fileID: 167389043007727545}
+  - {fileID: 1045695460527582603}
   exitDoor: {fileID: 8336835128086297940}
 --- !u!114 &1029864932952662396
 MonoBehaviour:

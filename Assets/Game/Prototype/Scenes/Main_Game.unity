@@ -3190,6 +3190,7 @@ MonoBehaviour:
   warningTime: 3
   minRoomsBehind: 3
   maxRoomsBehind: 4
+  buffer: 4
   flyHeight: 1.5
 --- !u!1 &1539078510
 GameObject:
@@ -4010,6 +4011,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Room
   exitPoint: {fileID: 1777666897}
+  path: []
   exitDoor: {fileID: 2022182044}
 --- !u!4 &1870898477
 Transform:
@@ -4380,10 +4382,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4b1041fd9e7422588c0295eb94c982c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.CreatureTestTrigger
-  creaturePrefab: {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
-  startPoint: {fileID: 1551588859}
-  endPoint: {fileID: 89727884}
-  used: 0
 --- !u!65 &2093018036
 BoxCollider:
   m_ObjectHideFlags: 0

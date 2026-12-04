@@ -1,5 +1,6 @@
 using UnityEngine;
-using System; 
+using System;
+using Game.Scripts.Interactables;
 
 namespace Game.Scripts
 {

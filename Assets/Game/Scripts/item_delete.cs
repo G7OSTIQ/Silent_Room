@@ -1,3 +1,4 @@
+using Game.Scripts.Interactables;
 using UnityEngine;
 
 namespace Game.Scripts

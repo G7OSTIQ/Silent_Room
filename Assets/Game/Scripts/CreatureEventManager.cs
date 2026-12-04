@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Game.Scripts
 {
@@ -10,12 +12,19 @@ namespace Game.Scripts
         [SerializeField] private Creature creaturePrefab;
         [SerializeField] private float creatureChance = 0.3f;
         [SerializeField] private float warningTime = 3f;
-        [Min(1)] [SerializeField] private int minRoomsBehind = 3;
-        [Min(1)] [SerializeField] private int maxRoomsBehind = 4;
+        [SerializeField, Min(1)] private int minRoomsBehind = 3;
+        [SerializeField, Min(1)] private int maxRoomsBehind = 4;
+        [SerializeField] private int buffer = 4;
         
         [SerializeField] private float flyHeight = 1.5f;
 
+        private int bufferCounter; // counts up until it can spawn
         private bool creatureActive;   // only one creature at a time
+
+        private void Start()
+        {
+            Random.InitState(900);
+        }
 
         private void OnEnable()
         {
@@ -30,11 +39,24 @@ namespace Game.Scripts
         {
             
             if (creatureActive) // If creature is already coming don't spawn another one
+            {
+                Debug.Log("Creature is active");
                 return;
+            }
 
+            bufferCounter += 1;
+            if (bufferCounter < buffer)
+            {
+                Debug.Log($"Still cannot spawn because buffer is {bufferCounter}/{buffer}");
+                return;
+            }
+                
             // Roll the chance: not this time
             if (Random.value >= creatureChance)
+            {
+                Debug.Log("Chance value not met.");
                 return;
+            }
 
             StartCoroutine(CreatureRoutine());
         }
@@ -57,6 +79,7 @@ namespace Game.Scripts
         
         private void OnCreatureFinished()
         {
+            bufferCounter = 0;
             creatureActive = false;
         }
     }

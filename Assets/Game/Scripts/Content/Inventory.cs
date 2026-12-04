@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Game.Scripts
+namespace Game.Scripts.Content
 {
     public class Inventory : IInventory
     {
@@ -55,5 +55,17 @@ namespace Game.Scripts
         {
             return items.TryGetValue(item, out int current) && current >= quantity;                  
         }
+    }
+    
+    public interface IInventory
+    {
+        event Action Changed; //When an item is added or mreoved it will update the inventory
+        
+        IReadOnlyDictionary<ItemType, int> Items { get;}
+        
+        bool TryAdd(ItemType item, int quantity);
+        bool TryRemove(ItemType item, int quantity);
+        bool TryRemove(ItemType item);
+        bool Contains(ItemType item, int quantity); 
     }
 }

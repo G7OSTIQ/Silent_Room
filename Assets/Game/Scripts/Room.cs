@@ -1,3 +1,6 @@
+using System.Linq;
+using Game.Scripts.Content;
+using Game.Scripts.Interactables;
 using UnityEngine;
 
 namespace Game.Scripts
@@ -5,6 +8,7 @@ namespace Game.Scripts
     public class Room : MonoBehaviour
     {
         [SerializeField] private Transform exitPoint;
+        [SerializeField] private Transform[] path;
         [SerializeField] private Door exitDoor;
         private ItemSpawner itemSpawner;
         
@@ -25,6 +29,15 @@ namespace Game.Scripts
             Gizmos.DrawSphere(exitPoint.position, 0.2f); //from where
             Gizmos.DrawRay(exitPoint.position, exitPoint.forward * 1.5f); //which way
         }
+        
+        public Vector3[] GetFullPath() => path
+                                                .Select(t => t.position)
+                                                .ToArray();
+        
+        public Vector3[] GetPathWithoutStart() => path
+                                                    .TakeLast(path.Length - 1)
+                                                    .Select(t => t.position)
+                                                    .ToArray();
 
         public void Setup(bool lockExit)
         {

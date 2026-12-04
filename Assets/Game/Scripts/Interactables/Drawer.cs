@@ -1,9 +1,9 @@
 using System.Collections;
-using System.Numerics;
+using Game.Scripts.Content;
 using UnityEngine;
 using Vector3 = UnityEngine.Vector3;
 
-namespace Game.Scripts
+namespace Game.Scripts.Interactables
 {
     public class Drawer :  MonoBehaviour, IInteractable
     {

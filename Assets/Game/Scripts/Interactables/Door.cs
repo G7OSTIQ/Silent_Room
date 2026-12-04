@@ -1,8 +1,9 @@
 using System;
 using System.Collections;
+using Game.Scripts.Content;
 using UnityEngine;
 
-namespace Game.Scripts
+namespace Game.Scripts.Interactables
 {
     public class Door : MonoBehaviour, IInteractable, ILockable
     {

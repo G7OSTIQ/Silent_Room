@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Scripts.Interactables;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -101,7 +102,8 @@ namespace Game.Scripts
             path.Add(rooms[startIndex].transform.position + up);
             for (int i = startIndex; i < rooms.Length; i++)
             {
-                path.Add(rooms[i].ExitPoint.position + up);
+                // path.Add(rooms[i].ExitPoint.position + up);
+                path.AddRange(rooms[i].GetPathWithoutStart());
             }
 
             return path;

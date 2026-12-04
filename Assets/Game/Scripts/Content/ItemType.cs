@@ -1,4 +1,4 @@
-namespace Game.Scripts
+namespace Game.Scripts.Content
 {
     
     //Any kind of item will be listed here

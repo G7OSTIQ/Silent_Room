@@ -2,6 +2,9 @@ using UnityEngine;
 
 namespace Game.Scripts
 {
+    /// <summary>
+    /// Attach to a component so it damages an IDamageable.
+    /// </summary>
     public class HurtZone: MonoBehaviour
     {
         [SerializeField] private int damage = 1;

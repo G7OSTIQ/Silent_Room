@@ -1,6 +1,7 @@
+using Game.Scripts.Interactables;
 using UnityEngine;
 
-namespace Game.Scripts
+namespace Game.Scripts.Content
 {
     public class ItemSpawner : MonoBehaviour
     {

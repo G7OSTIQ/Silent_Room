@@ -1,4 +1,4 @@
-namespace Game.Scripts
+namespace Game.Scripts.Interactables
 {
     public interface IInteractable
     {
