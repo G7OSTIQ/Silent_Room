@@ -2,7 +2,7 @@ using Game.Scripts.Interactables;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Game.Scripts
+namespace Game.Scripts.UI
 {
     
     [RequireComponent(typeof(PanelRenderer))]

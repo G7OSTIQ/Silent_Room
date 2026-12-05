@@ -1,0 +1,16 @@
+#HUDRoot {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+#RoomLabel {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: rgb(220, 220, 220);
+    font-size: 28px;
+    -unity-font-style: bold;
+}

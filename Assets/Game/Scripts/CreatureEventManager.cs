@@ -11,10 +11,12 @@ namespace Game.Scripts
         [SerializeField] private RoomManager roomManager;
         [SerializeField] private Creature creaturePrefab;
         [SerializeField] private float creatureChance = 0.3f;
+        [SerializeField, Range(0f, 1f)] private float fakeOutChance = 0.2f;
         [SerializeField] private float warningTime = 3f;
         [SerializeField, Min(1)] private int minRoomsBehind = 3;
         [SerializeField, Min(1)] private int maxRoomsBehind = 4;
         [SerializeField] private int buffer = 4;
+        [SerializeField] private WarningEffects warningEffects; 
         
         [SerializeField] private float flyHeight = 1.5f;
 
@@ -35,6 +37,8 @@ namespace Game.Scripts
         {
             roomManager.RoomSpawned -= OnRoomSpawned;
         }
+       
+        /*
         private void OnRoomSpawned()
         {
             
@@ -60,13 +64,42 @@ namespace Game.Scripts
 
             StartCoroutine(CreatureRoutine());
         }
+        */
+        
+        private void OnRoomSpawned()
+        {
+            if (creatureActive) // If creature or fake out is already coming don't spawn another one
+                return;
+
+            // One more room since the last creature
+            bufferCounter++;
+
+            // A random number from 0 to 1 (the number line)
+            float roll = Random.value;
+
+            if (roll < creatureChance)
+            {
+                // CREATURE, but only if enough rooms have passed since the last one
+                if (bufferCounter >= buffer)
+                    StartCoroutine(CreatureRoutine());
+                else
+                    Debug.Log($"Creature blocked by buffer {bufferCounter}/{buffer}"); // TEST
+            }
+            else if (roll < creatureChance + fakeOutChance)
+            {
+                StartCoroutine(FakeOutRoutine());//warning signs, but nothing comes
+            }
+            // else: nothing happens this room
+        }
         
         private IEnumerator CreatureRoutine()
         {
             creatureActive = true;
             
-            Debug.Log("Something is coming..."); // TEST
-            yield return new WaitForSeconds(warningTime);
+            
+           //Debug.Log("Something is coming..."); // TEST
+           // yield return new WaitForSeconds(warningTime);
+            yield return StartCoroutine(warningEffects.PlayRoutine(warningTime));
             
             int roomsBehind = Random.Range(minRoomsBehind, maxRoomsBehind + 1);
             
@@ -75,6 +108,16 @@ namespace Game.Scripts
             Creature creature = Instantiate(creaturePrefab);
             creature.Finished += OnCreatureFinished;
             creature.Begin(path);
+        }
+        
+        private IEnumerator FakeOutRoutine()
+        {
+            creatureActive = true;  // Block other events while the fake warning plays
+            Debug.Log("Fake-out!"); // to TEST
+
+            // Same effects, same length as the real thing, so the player can't tell
+            yield return StartCoroutine(warningEffects.PlayRoutine(warningTime));
+            creatureActive = false;// if  nothing comes. Back to normal.
         }
         
         private void OnCreatureFinished()

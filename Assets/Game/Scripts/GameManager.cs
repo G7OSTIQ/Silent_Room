@@ -1,15 +1,19 @@
 using Game.Scripts.Content;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using Game.Scripts;
 
 namespace Game.Scripts
 {
     public class GameManager : MonoBehaviour
     {
         private static GameManager instance; //belongs to the class itself, not to one object. so every script will share this same one variable.
-        
         public static GameManager Instance => instance;
-
         public IInventory Inventory { get; } = new Inventory(); //Reads the player's inventory so no one can replace it with a new one.
+        [SerializeField] private GameContext context;
+        private readonly StateMachine stateMachine = new StateMachine(); // the state machine and the states will switch between.
+        private PlayingState playingState;
+        private GameOverState gameOverState;
 
         private void Awake()
         {
@@ -22,11 +26,36 @@ namespace Game.Scripts
             instance = this;
         }
 
+        private void Start()
+        {
+            playingState = new PlayingState(context);
+            gameOverState = new GameOverState(context);
+            context.PlayerHealth.Died += OnplayerDied; 
+            stateMachine.ChangeState(playingState);
+        }
+
+        private void Update()
+        {
+            stateMachine.Update();
+        }
+
+        private void OnplayerDied()
+        {
+            stateMachine.ChangeState(gameOverState);
+        }
+        
         private void OnDestroy()
         {
+            if (context.PlayerHealth != null)
+                context.PlayerHealth.Died -= OnplayerDied;
+            
             if (instance == this)// clear the singleton when this Gamemanager is destroyed
                 instance = null;
         }
         
+        public void RestartGame()
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 }

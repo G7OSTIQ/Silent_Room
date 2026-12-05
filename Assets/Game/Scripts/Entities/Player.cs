@@ -28,11 +28,13 @@ namespace Game.Scripts
             
         }
         
+        /* don't need this anymore as the state is taking care of it
         private void Start()
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+        */
 
         // Take input from Player Input and pass it on to the other scripts
 
