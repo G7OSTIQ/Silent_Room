@@ -19,15 +19,30 @@ namespace Game.Scripts
             Vector3 cameraStart = cameraTransform.localPosition;  // Remember where the camera normally sits, so we can put it back if camera shakes
 
             float timePassed = 0f;
-            float nextFlicker = 0f;   // when the lights should change next
-
+            //float nextFlicker = 0f;   // when the lights should change next
+            float[] nextFlickerTimes = new float[lights.Length]; // this is needed for the lights will flicker not all the same
+            
             while (timePassed < duration)
             {
                 timePassed += Time.deltaTime;
 
                 // a tiny random jump every frame for camera glitch.. will remove depends on playtesting
                 cameraTransform.localPosition = cameraStart + Random.insideUnitSphere * shakeStrenght;
-
+                
+                for (int i = 0; i < lights.Length; i++)
+                {
+                    if (lights[i] == null)
+                        continue;
+                    
+                    if (timePassed >= nextFlickerTimes[i])
+                    {
+                        lights[i].enabled = Random.value > 0.5f;  
+                        
+                        nextFlickerTimes[i] = timePassed + Random.Range(minFlickerTime, maxFlickerTime);
+                    }
+                }
+                
+                /*
                 // only every now and then, the lights will flicker
                 if (timePassed >= nextFlicker)
                 {
@@ -41,6 +56,7 @@ namespace Game.Scripts
                     // Then pick a random time for the next flicker
                     nextFlicker = timePassed + Random.Range(minFlickerTime, maxFlickerTime);
                 }
+                */
 
                 yield return null;   // wait for the next frame coz it;s in a while loop
             }
