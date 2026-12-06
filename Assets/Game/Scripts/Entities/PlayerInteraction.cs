@@ -1,8 +1,8 @@
-using UnityEngine;
 using System;
 using Game.Scripts.Interactables;
+using UnityEngine;
 
-namespace Game.Scripts
+namespace Game.Scripts.Entities
 {
     public class PlayerInteraction : MonoBehaviour
     {

@@ -1,3 +1,4 @@
+using Game.Scripts.Entities;
 using Game.Scripts.Interactables;
 using Unity.VisualScripting;
 using UnityEngine;

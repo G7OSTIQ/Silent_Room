@@ -1,4 +1,5 @@
 using System;
+using Game.Scripts.Entities;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

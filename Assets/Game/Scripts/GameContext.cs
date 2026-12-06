@@ -1,3 +1,4 @@
+using Game.Scripts.Entities;
 using Game.Scripts.UI;
 using Game.Scripts.UI.score;
 

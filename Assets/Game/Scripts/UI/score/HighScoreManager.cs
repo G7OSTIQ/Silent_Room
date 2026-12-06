@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using Game.Scripts.Entities;
 
 namespace Game.Scripts.UI.score
 {

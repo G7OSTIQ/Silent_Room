@@ -2,7 +2,7 @@ using System;
 using Game.Scripts.Content;
 using UnityEngine;
 
-namespace Game.Scripts
+namespace Game.Scripts.Entities
 {
     public class PlayerHealth : MonoBehaviour, IDamageable
     {

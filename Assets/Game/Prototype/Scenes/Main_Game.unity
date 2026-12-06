@@ -3296,7 +3296,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.CreatureEventManager
   roomManager: {fileID: 984098469}
-  creaturePrefab: {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
+  creaturePrefabs:
+  - {fileID: 4202381212460664887, guid: cf831a5f1e9031e488d1f6f443071134, type: 3}
+  - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
+  - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
   creatureChance: 0.3
   fakeOutChance: 0.2
   warningTime: 3

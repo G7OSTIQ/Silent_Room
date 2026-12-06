@@ -10,12 +10,14 @@ namespace Game.Scripts
         [SerializeField] private string creatureName = "Rush";
         [SerializeField] private bool instantKill = false;
         [SerializeField] private int numberOfRushes = 1;
+        [SerializeField, Min(0f)] private float warningTime = 3f;
         
         public string CreatureName => creatureName;
         public float Speed => speed;
         public int Damage => damage;
         public bool InstantKill => instantKill;
         public int NumberOfRushes => numberOfRushes;
+        public float WarningTime => warningTime;
 
     }
 }

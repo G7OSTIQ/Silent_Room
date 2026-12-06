@@ -3,14 +3,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Scripts
+namespace Game.Scripts.Entities
 {
    [RequireComponent(typeof(Rigidbody))]
     public abstract class Creature : MonoBehaviour
     {
         [SerializeField] protected CreatureSettings settings;
+        public CreatureSettings Settings => settings;
         public event Action Finished; 
-
         private bool hasHitThisRush;   // only hits the player once
 
         private void Awake()
@@ -27,6 +27,23 @@ namespace Game.Scripts
         
         protected abstract IEnumerator AttackRoutine(List<Vector3> path);
         
+        protected IEnumerator MoveAlong(List<Vector3> route)
+        {
+            for (int i = 0; i < route.Count; i++)
+            {
+                Vector3 target = route[i];
+                
+                if (target != transform.position) 
+                    transform.rotation = Quaternion.LookRotation(target - transform.position);
+
+                while (Vector3.Distance(transform.position, target) > 0.05f)
+                {
+                    transform.position = Vector3.MoveTowards(transform.position, target, settings.Speed * Time.deltaTime);
+                    yield return null;
+                }
+            }
+        }
+        
         protected void StartNewRush()
         {
             hasHitThisRush = false;
@@ -38,23 +55,44 @@ namespace Game.Scripts
             Destroy(gameObject);
         }
         
+        protected bool TryDamage(Collider other, int damage)
+        {
+            if (!other.TryGetComponent(out IDamageable target))
+                return false;
+
+            // is the  player is hiding
+            if (other.TryGetComponent(out PlayerHiding hiding) && hiding.IsHiding)
+            {
+                Debug.Log(settings.CreatureName + " passed by... the player was hiding"); // TEST
+                return false;
+            }
+
+            target.TakeDamage(damage);
+            return true;
+        }
+        protected int HitDamage => settings.InstantKill ? int.MaxValue : settings.Damage;
+        
         private void OnTriggerEnter(Collider other)
         {
             if (hasHitThisRush)
                 return;
             
+            if (TryDamage(other, HitDamage))
+                hasHitThisRush = true;
+            
+            /*
             if (!other.TryGetComponent(out IDamageable target))
                 return;
             
             if (other.TryGetComponent(out PlayerHiding hiding) && hiding.IsHiding)
             {
-                Debug.Log(settings.CreatureName + " passed by... the player was hiding"); // TEST
                 return;
             }
 
             hasHitThisRush = true;
             int damage = settings.InstantKill ? int.MaxValue : settings.Damage;
             target.TakeDamage(damage);
+            */
         }
     }
 }

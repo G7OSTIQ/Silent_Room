@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Game.Scripts.Entities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -9,7 +10,7 @@ namespace Game.Scripts
     public class CreatureEventManager : MonoBehaviour
     {
         [SerializeField] private RoomManager roomManager;
-        [SerializeField] private Creature creaturePrefab;
+        [SerializeField] private List<Creature> creaturePrefabs = new List<Creature>();
         [SerializeField] private float creatureChance = 0.3f;
         [SerializeField, Range(0f, 1f)] private float fakeOutChance = 0.2f;
         [SerializeField] private float warningTime = 3f;
@@ -17,9 +18,8 @@ namespace Game.Scripts
         [SerializeField, Min(1)] private int maxRoomsBehind = 4;
         [SerializeField] private int buffer = 4;
         [SerializeField] private WarningEffects warningEffects; 
-        
         [SerializeField] private float flyHeight = 1.5f;
-
+        
         private int bufferCounter; // counts up until it can spawn
         private bool creatureActive;   // only one creature at a time
 
@@ -95,17 +95,17 @@ namespace Game.Scripts
         private IEnumerator CreatureRoutine()
         {
             creatureActive = true;
-            
+            Creature prefab = creaturePrefabs[Random.Range(0, creaturePrefabs.Count)]; // picks which creature is coming
             
            //Debug.Log("Something is coming..."); // TEST
            // yield return new WaitForSeconds(warningTime);
-            yield return StartCoroutine(warningEffects.PlayRoutine(warningTime));
+            yield return StartCoroutine(warningEffects.PlayRoutine(prefab.Settings.WarningTime));
             
             int roomsBehind = Random.Range(minRoomsBehind, maxRoomsBehind + 1);
             
             List<Vector3> path = roomManager.GetCreaturePath(roomsBehind, flyHeight);
             
-            Creature creature = Instantiate(creaturePrefab);
+            Creature creature = Instantiate(prefab); // changed to list since it's a list now and chooses which mob is coming
             creature.Finished += OnCreatureFinished;
             creature.Begin(path);
         }

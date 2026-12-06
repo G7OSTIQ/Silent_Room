@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.Scripts
+namespace Game.Scripts.Entities
 {
     [RequireComponent(typeof(PlayerMovement))]
     [RequireComponent(typeof(CharacterController))]
