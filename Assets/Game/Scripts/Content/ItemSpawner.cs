@@ -47,9 +47,13 @@ namespace Game.Scripts.Content
                 int index = Random.Range(0, drawers.Length);
                 drawers[index].SetContents(ItemType.Key);
             }
-
             //Debug.Log(name + " filled " + drawers.Length + " drawers");
         
+        }
+        
+        public void RefreshDrawers() // looks for drawers when the room is called after the furniture has spawned.
+        {
+            drawers = GetComponentsInChildren<Drawer>();
         }
     }
 }

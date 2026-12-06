@@ -11,6 +11,7 @@ namespace Game.Scripts
         [SerializeField] private Transform[] path;
         [SerializeField] private Door exitDoor;
         private ItemSpawner itemSpawner;
+        private FurnitureSpawner furnitureSpawner;
         
         public Transform ExitPoint => exitPoint;
         public Door ExitDoor => exitDoor;
@@ -18,6 +19,7 @@ namespace Game.Scripts
         private void Awake()
         {
             itemSpawner = GetComponent<ItemSpawner>();
+            furnitureSpawner = GetComponent<FurnitureSpawner>();
         }
 
         private void OnDrawGizmos()
@@ -25,7 +27,7 @@ namespace Game.Scripts
             if (exitPoint == null)
                 return;
 
-            Gizmos.color = Color.green; //Gizmo will be drawn only in the scene view where it will draw a green ball and arrow where the next room will go
+            Gizmos.color = Color.green; //Gizmo will be drawn only in the scene view where it will draw a green ball and arrow where the next room will go this will be sued for the creature
             Gizmos.DrawSphere(exitPoint.position, 0.2f); //from where
             Gizmos.DrawRay(exitPoint.position, exitPoint.forward * 1.5f); //which way
         }
@@ -41,6 +43,14 @@ namespace Game.Scripts
 
         public void Setup(bool lockExit)
         {
+            if (furnitureSpawner != null)
+                furnitureSpawner.SpawnFurniture(); // add a furniture first
+            
+            //Then
+            
+            if (itemSpawner != null)
+                itemSpawner.RefreshDrawers(); // spawn the items in the drawer 
+            
             bool drawerHoldKey = itemSpawner != null && itemSpawner.HasDrawers; //room be locked if key is in drawer
 
             lockExit = lockExit && drawerHoldKey;
