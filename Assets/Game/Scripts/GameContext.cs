@@ -11,5 +11,6 @@ namespace Game.Scripts
         public RoomManager RoomManager;
         public GameOverUI GameOverScreen; // the game over screen
         public HighScoreManager highScoreManager; // reads the high score
+        public TitleUI TitleScreen;
     }
 }

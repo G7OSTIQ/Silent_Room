@@ -1,4 +1,4 @@
-namespace Game.Scripts
+namespace Game.Scripts.States
 {
     public class BaseGameState : IState
     {

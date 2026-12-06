@@ -1,4 +1,4 @@
-namespace Game.Scripts
+namespace Game.Scripts.States
 {
     public class StateMachine
     {
@@ -18,5 +18,18 @@ namespace Game.Scripts
         {
             CurrentState?.Update();
         }
+        
+       /*
+        public void StartGame()
+        {
+            StateMachine.ChangeState(PlayingState);
+        }
+
+        public void RestartGame()
+        {
+            skipTitle = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+        */
     }
 }
