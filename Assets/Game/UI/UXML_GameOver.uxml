@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Game/UI/USS_GameOver.uss?fileID=7433441132597879392&amp;guid=4a5100a8789856144910eea74c95d1d9&amp;type=3#USS_GameOver"/>
     <ui:VisualElement name="GameOverRoot" style="flex-grow: 1;">
-        <ui:Label text="YOU HAVE DIED" name="TitleLabel"/>
+        <ui:Label text="YOU  DIED" name="TitleLabel"/>
         <ui:Label text="You have reached room 0" name="ScoreLabel"/>
         <ui:Label text="You&apos;r HighScore: 0" name="BestLabel"/>
         <ui:Button text="Play Again?" name="RestartButton"/>
