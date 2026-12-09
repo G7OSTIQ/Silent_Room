@@ -10,6 +10,7 @@ namespace Game.Scripts
         [SerializeField, Range(0f, 1f)] private float wardrobeChance = 0.25f;
         [SerializeField, Range(0f, 1f)] private float cabinetChance = 0.5f;
         [SerializeField] private bool alwaysOneWardrobe = true; // always spawn at least one wardrobe, so player can hide else die beach
+        [SerializeField] private Vector3 gizmoSize = new Vector3(1.2f, 2f, 0.8f);
         
         public void SpawnFurniture()
         {
@@ -45,21 +46,31 @@ namespace Game.Scripts
             Instantiate(prefab, point.position, point.rotation, transform);
         }
         
-        // using the same tech similar to the creature to know where stuff neds to spawn
+        // using the same tech similar to the creature to know where stuff needs to spawn
         private void OnDrawGizmos()
         {
             if (spawnPoints == null)
                 return;
-
+        
+            // down here AI helped me do the spawner location
             Gizmos.color = Color.yellow;
             foreach (Transform point in spawnPoints)
             {
                 if (point == null)
                     continue;
 
-                Gizmos.DrawWireCube(point.position + Vector3.up * 1f, new Vector3(1.2f, 2f, 0.8f)); 
-                Gizmos.DrawRay(point.position, point.forward * 1f); // object facing
+                Gizmos.matrix = point.localToWorldMatrix;
+
+                // Box sitting on the floor (raised by half its height), centred on the spot
+                Gizmos.DrawWireCube(new Vector3(0f, gizmoSize.y / 2f, 0f), gizmoSize);
+
+                // A line showing which way the furniture will face
+                Gizmos.DrawLine(Vector3.zero, Vector3.forward * 1f);
             }
+
+            // Reset, so other gizmos aren't affected
+            Gizmos.matrix = Matrix4x4.identity;
         }
     }
+    
 }
