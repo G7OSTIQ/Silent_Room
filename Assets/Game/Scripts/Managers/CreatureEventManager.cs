@@ -19,6 +19,7 @@ namespace Game.Scripts.Managers
         [SerializeField] private WarningEffects warningEffects; 
         [SerializeField] private float flyHeight = 1.5f;
         
+        private List<Vector3> activePath;
         private int bufferCounter; // counts up until it can spawn
         private bool creatureActive;   // only one creature at a time
 
@@ -67,8 +68,18 @@ namespace Game.Scripts.Managers
         
         private void OnRoomSpawned()
         {
+            
+            /*
             if (creatureActive) // If creature or fake out is already coming don't spawn another one
                 return;
+            */
+
+            if (creatureActive) //the creature/fake out is on
+            {
+                if (activePath != null) 
+                    ExtendCreaturePath(); // if player opened a new door/room, make creature follow the path still
+                return;
+            }
 
             // One more room since the last creature
             bufferCounter++;
@@ -106,13 +117,14 @@ namespace Game.Scripts.Managers
             
             Creature creature = Instantiate(prefab); // changed to list since it's a list now and chooses which mob is coming
             creature.Finished += OnCreatureFinished;
+            activePath = path; //Needs it so it still takes the new room exit paths
             creature.Begin(path);
         }
         
         private IEnumerator FakeOutRoutine()
         {
             creatureActive = true;  // Block other events while the fake warning plays
-            Debug.Log("Fake-out!"); // to TEST
+            //Debug.Log("Fake-out!"); // to TEST
 
             // Same effects, same length as the real thing, so the player can't tell
             yield return StartCoroutine(warningEffects.PlayRoutine(warningTime));
@@ -121,8 +133,16 @@ namespace Game.Scripts.Managers
         
         private void OnCreatureFinished()
         {
+            activePath = null;
             bufferCounter = 0;
             creatureActive = false;
+        }
+
+        private void ExtendCreaturePath()
+        {
+            Room newRoom = roomManager.CurrentRoom;
+            activePath.AddRange(newRoom.GetPathWithoutStart());
+            Debug.Log("Creature follows into the new room"); // TEST
         }
     }
 }

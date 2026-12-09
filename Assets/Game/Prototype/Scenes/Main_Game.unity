@@ -4336,8 +4336,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d623f73822406a438380b2959c81e5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 5
-  lookSensitivity: 0.1
+  speed: 6
+  lookSensitivity: 0.15
   playerCamera: {fileID: 1245347317}
   maxLookAngle: 80
 --- !u!114 &1722156573

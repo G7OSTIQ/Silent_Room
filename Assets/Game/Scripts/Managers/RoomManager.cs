@@ -17,6 +17,7 @@ namespace Game.Scripts.Managers
         [SerializeField] private float lockedDoorChance = 0.3f;// 0 never 1 means always
         public event Action RoomSpawned;
         public event Action<int> RoomCountChanged;
+        public Room CurrentRoom => currentRoom;
 
         private void Start() //currect room will be in the scene
         {
