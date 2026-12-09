@@ -1,6 +1,16 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Game/UI/USS_HUD.uss?fileID=7433441132597879392&amp;guid=9d1c57e38998fb54bbed56ad5ca8bcaf&amp;type=3#USS_HUD"/>
-    <ui:VisualElement name="HUDroot" picking-mode="Ignore">
+    <ui:VisualElement name="HUDRoot" picking-mode="Ignore">
         <ui:Label text="Room 1" name="RoomLabel" picking-mode="Ignore"/>
+        <ui:VisualElement name="ItemsBar" picking-mode="Ignore" style="flex-grow: 1;">
+            <ui:VisualElement name="KeySlot" picking-mode="Ignore" class="item-slot" style="flex-grow: 0;">
+                <ui:VisualElement name="KeyIcon" picking-mode="Ignore" class="item-icon" style="flex-grow: 1;"/>
+                <ui:Label text="0" name="KeyCount" picking-mode="Ignore" class="item-count"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="BatterySlot" picking-mode="Ignore" class="item-slot" style="flex-grow: 0;">
+                <ui:VisualElement name="BatteryIcon" picking-mode="Ignore" class="item-icon" style="flex-grow: 1;"/>
+                <ui:Label text="0" name="BatteryCount" picking-mode="Ignore" class="item-count"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

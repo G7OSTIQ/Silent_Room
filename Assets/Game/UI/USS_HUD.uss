@@ -14,3 +14,65 @@
     font-size: 28px;
     -unity-font-style: bold;
 }
+
+/*#ItemsLabel {
+    position: absolute;
+    bottom: 25px;
+    left: 30px;
+    color: rgb(220, 220, 220);
+    font-size: 24px;
+} */
+
+#ItemsBar {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    flex-direction: row;   
+    justify-content: center; 
+}
+
+
+.item-slot {
+    background-color: rgba(60, 55, 50, 0.85);
+    border-width: 4px;
+    width: 120px;
+    height: 120px;
+    margin-left: 10px;
+    margin-right: 10px;
+    border-color: rgb(150, 130, 110);
+    border-radius: 16px;
+}
+
+.item-icon {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    -unity-background-scale-mode: scale-to-fit; 
+}
+
+#KeyIcon {
+    background-image: url("/Assets/Game/UI_Assets/BackdoorKey.png");
+}
+
+#BatteryIcon {
+    background-image: url("/Assets/Game/UI_Assets/Battery_icon (1).png");
+}
+
+.item-count {
+    border-radius: 19px;             
+    background-color: rgb(245, 215, 180);
+    border-width: 3px;
+    border-color: rgb(150, 130, 110);
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    width: 38px;
+    height: 38px;
+    color: rgb(60, 55, 50);
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}

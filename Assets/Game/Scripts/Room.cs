@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Reflection.Emit;
 using Game.Scripts.Content;
 using Game.Scripts.Interactables;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace Game.Scripts
         [SerializeField] private Transform exitPoint;
         [SerializeField] private Transform[] path;
         [SerializeField] private Door exitDoor;
+        private Label itemLabel; // For HUD that will display the items
         private ItemSpawner itemSpawner;
         private FurnitureSpawner furnitureSpawner;
         
