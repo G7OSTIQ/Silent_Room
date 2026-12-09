@@ -1506,7 +1506,7 @@ GameObject:
   - component: {fileID: 1029864932952662396}
   - component: {fileID: 7773842361922527290}
   m_Layer: 0
-  m_Name: Room_Small
+  m_Name: Room_Small1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

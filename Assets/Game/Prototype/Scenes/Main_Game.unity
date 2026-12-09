@@ -2911,12 +2911,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.RoomManager
   startRoom: {fileID: 1498050743}
   roomPrefabs:
+  - {fileID: 3094527806398192275, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
   - {fileID: 3094527806398192275, guid: 186674822e85aa344bc23ab16f16e105, type: 3}
-  - {fileID: 3094527806398192275, guid: 92a322527eeb2d04fbd452a01977b7b6, type: 3}
+  - {fileID: 3094527806398192275, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
   - {fileID: 3094527806398192275, guid: b7b48e0307d8ab74686e065b8c7ee206, type: 3}
-  - {fileID: 3094527806398192275, guid: 186674822e85aa344bc23ab16f16e105, type: 3}
+  - {fileID: 3094527806398192275, guid: 92a322527eeb2d04fbd452a01977b7b6, type: 3}
   - {fileID: 3094527806398192275, guid: 186674822e85aa344bc23ab16f16e105, type: 3}
   - {fileID: 3094527806398192275, guid: 92a322527eeb2d04fbd452a01977b7b6, type: 3}
+  - {fileID: 3094527806398192275, guid: 186674822e85aa344bc23ab16f16e105, type: 3}
   - {fileID: 3094527806398192275, guid: b7b48e0307d8ab74686e065b8c7ee206, type: 3}
   maxRooms: 6
   lockedDoorChance: 0.4
@@ -3688,7 +3690,7 @@ MonoBehaviour:
   - {fileID: 4202381212460664887, guid: cf831a5f1e9031e488d1f6f443071134, type: 3}
   - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
   - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
-  creatureChance: 1
+  creatureChance: 0.3
   fakeOutChance: 0.2
   warningTime: 3
   minRoomsBehind: 3
@@ -4431,7 +4433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee876646b2184199a7810159e6f0d36e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.PlayerHealth
-  maxHealth: 4
+  maxHealth: 3
   HealAmount: 1
 --- !u!114 &1722156578
 MonoBehaviour:
