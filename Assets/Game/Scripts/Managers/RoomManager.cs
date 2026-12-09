@@ -4,7 +4,7 @@ using Game.Scripts.Interactables;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace Game.Scripts
+namespace Game.Scripts.Managers
 {
     public class RoomManager : MonoBehaviour
     {

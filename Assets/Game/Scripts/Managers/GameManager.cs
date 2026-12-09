@@ -1,10 +1,9 @@
 using Game.Scripts.Content;
+using Game.Scripts.States;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Game.Scripts;
-using Game.Scripts.States;
 
-namespace Game.Scripts
+namespace Game.Scripts.Managers
 {
     public class GameManager : MonoBehaviour
     {

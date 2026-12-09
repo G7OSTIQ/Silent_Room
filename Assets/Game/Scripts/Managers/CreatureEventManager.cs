@@ -1,11 +1,10 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using Game.Scripts.Entities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace Game.Scripts
+namespace Game.Scripts.Managers
 {
     public class CreatureEventManager : MonoBehaviour
     {
@@ -25,7 +24,7 @@ namespace Game.Scripts
 
         private void Start()
         {
-            Random.InitState(900);
+            //Random.InitState(900);
         }
 
         private void OnEnable()

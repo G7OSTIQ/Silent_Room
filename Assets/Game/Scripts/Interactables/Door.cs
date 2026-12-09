@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Game.Scripts.Content;
+using Game.Scripts.Managers;
 using UnityEngine;
 
 namespace Game.Scripts.Interactables
