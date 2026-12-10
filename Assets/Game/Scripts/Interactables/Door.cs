@@ -90,10 +90,10 @@ namespace Game.Scripts.Interactables
             while (timePassed < openDoorTime)
             {
                 timePassed += Time.deltaTime;
-                float t = timePassed / openDoorTime;   // this means 0 = closed and 1 = open honselty I could use a bool
+                float t = timePassed / openDoorTime;   // this means 0 = closed and 1 = open 
 
-                hinge.localRotation = Quaternion.Slerp(from, to, t);
-                yield return null;                    //Slerp is lerp but used for rotations
+                hinge.localRotation = Quaternion.Slerp(from, to, t);  //Slerp is lerp but used for rotations
+                yield return null;                   
             }
 
             hinge.localRotation = to;   // Stops the animation once it's fully opened
@@ -141,15 +141,12 @@ namespace Game.Scripts.Interactables
 
         public bool TryUnlock()
         {
-            if (!isLocked) //if not unlocked door is still locked
+            if (!isLocked) 
                 return false;
             
             if(!GameManager.Instance.Inventory.TryRemove(ItemType.Key, 1)) //if no key on player door will not unlock
                 return false;
             
-            isLocked = false;
-            Debug.Log("Door is unlocked");
-
             isLocked = false;
             Open();
             return true;

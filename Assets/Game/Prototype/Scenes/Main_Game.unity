@@ -599,6 +599,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Doorway
       objectReference: {fileID: 0}
+    - target: {fileID: 1749015878988657030, guid: 680061fb609b0fc4291cf3ec306f30cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1051,7 +1055,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &377349251
 Transform:
   m_ObjectHideFlags: 0
@@ -5659,6 +5663,10 @@ PrefabInstance:
     - target: {fileID: 1749015878988657030, guid: 680061fb609b0fc4291cf3ec306f30cb, type: 3}
       propertyPath: m_Name
       value: Door_unlocked
+      objectReference: {fileID: 0}
+    - target: {fileID: 1749015878988657030, guid: 680061fb609b0fc4291cf3ec306f30cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
