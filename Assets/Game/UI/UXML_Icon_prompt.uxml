@@ -2,6 +2,7 @@
     <Style src="project://database/Assets/Game/UI/USS_Icon_prompt.uss?fileID=7433441132597879392&amp;guid=542f4a69b299d9148a88828c048c906e&amp;type=3#USS_Icon_prompt"/>
     <ui:VisualElement name="PromptRoot" picking-mode="Ignore" style="flex-grow: 1;">
         <ui:VisualElement name="Crosshair" picking-mode="Ignore" style="flex-grow: 0;"/>
-        <ui:Label text="Press E" name="PromptLabel" picking-mode="Ignore" style="width: 109px; -unity-font-style: bold;"/>
+        <ui:Label text="Hold E" name="PromptLabel" picking-mode="Ignore" style="-unity-font-style: bold;"/>
+        <ui:VisualElement name="LockIcon" picking-mode="Ignore" style="flex-grow: 0;"/>
     </ui:VisualElement>
 </ui:UXML>

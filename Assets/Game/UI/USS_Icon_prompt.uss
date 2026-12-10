@@ -20,12 +20,18 @@ VisualElement {}
 #PromptLabel {
     position: absolute;
     top: 55%;
-
     padding: 6px 14px;
     border-radius: 4px;
     background-color: rgba(0, 0, 0, 0.6);
-
     color: rgb(230, 230, 230);
     font-size: 22px;
     -unity-text-align: middle-center;
+}
+
+#LockIcon {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background-image:  url("/Assets/Game/UI_Assets/Lockbackdoor_icon.png");
+    -unity-background-scale-mode: scale-to-fit;
 }

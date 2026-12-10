@@ -10,10 +10,10 @@ namespace Game.Scripts.UI
     public class UIPrompt : MonoBehaviour
     {
         [SerializeField] private PlayerInteraction playerInteraction;
-        
         private PanelRenderer panelRenderer;
         private Label UiLabel;
         private IInteractable currentTarget; // What is the player looking right now
+        private VisualElement lockIcon;
 
         private void Awake()
         {
@@ -42,6 +42,7 @@ namespace Game.Scripts.UI
         private void OnUIReload(PanelRenderer panel, VisualElement root, int version) // remember the white are var here
         {
             UiLabel = root.Q<Label>("PromptLabel"); //calls the promptlabel from the uss code
+            lockIcon = root.Q<VisualElement>("LockIcon");
 
             //Hides when the player isn't looking at anything
             Hide();
@@ -73,6 +74,9 @@ namespace Game.Scripts.UI
             if(UiLabel == null)
                 return;
             
+            if (lockIcon != null)
+                lockIcon.style.display = DisplayStyle.None;
+            
             UiLabel.style.display = DisplayStyle.None; // make is hide
         }
 
@@ -81,7 +85,13 @@ namespace Game.Scripts.UI
             if(currentTarget == null || UiLabel == null)
                 return;
 
-            UiLabel.text = "[E]" + currentTarget.PromptText;
+           UiLabel.text = currentTarget.PromptText;
+            
+            if(lockIcon != null)
+            {
+                bool showLock = currentTarget is ILockable lockable && lockable.IsLocked;
+                lockIcon.style.display = showLock ? DisplayStyle.Flex : DisplayStyle.None;
+            }
         }
         
         
