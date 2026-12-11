@@ -28,45 +28,44 @@ namespace Game.Scripts.UI
         }
         private void OnHealthChanged(int current, int max)
         {
-            if (lowBatteryRoutine != null)
+            if (lowBatteryRoutine != null) //if healed by 1 after being 1 hp the flicker will stop
             {
                 StopCoroutine(lowBatteryRoutine);
                 lowBatteryRoutine = null;
             }
             
             Material litMaterial = PickColour(current, max);
-
-            for (int i = 0; i < leds.Length; i++)
+            
+            for (int i = 0; i < leds.Length; i++) 
             {
                 if (i < current)
-                    leds[i].sharedMaterial = litMaterial;
+                    leds[i].sharedMaterial = litMaterial; 
                 else
                     leds[i].sharedMaterial = ledOff;
             }
             
             if (current <= 0)
             {
-                beam.enabled = false;
+                beam.enabled = false; //lights out
                 return;
             }
 
             beam.enabled = true;
-            
             float healthPercent = (float)current / max;
-            beam.intensity = Mathf.Lerp(lowIntensity, fullIntensity, healthPercent);
+            beam.intensity = Mathf.Lerp(lowIntensity, fullIntensity, healthPercent); //beam sets the light intensity and Mathf.Lerp will pick up the brightness from low 2 to a full 6 from the var at the start
             
-            if (current == 1)
+            if (current == 1) // if 1hp then start doing the flickering
                 lowBatteryRoutine = StartCoroutine(LowBatteryRoutine());
         }
         private Material PickColour(int current, int max)
         {
             if (current <= 1)
-                return ledRed;
+                return ledRed; //if hp is 1 or less picks colour red
 
             if (current <= max / 2)
-                return ledYellow;
+                return ledYellow; //if hp is 2 or less then pick yellow
 
-            return ledGreen;
+            return ledGreen; //else above green
         }
         
         private IEnumerator LowBatteryRoutine()
