@@ -1,9 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using Game.Scripts.Entities;
 using UnityEngine;
 
-namespace Game.Scripts
+namespace Game.Scripts.Monsters
 {
     public class AmbushCreature : Creature
     {

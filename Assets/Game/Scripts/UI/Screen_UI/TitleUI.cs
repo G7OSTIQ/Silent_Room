@@ -3,7 +3,7 @@ using Game.Scripts.States;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Game.Scripts.UI
+namespace Game.Scripts.UI.Screen_UI
 {
     
     //Code is similair to the Gameover screen

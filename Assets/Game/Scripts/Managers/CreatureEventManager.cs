@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Game.Scripts.Entities;
+using Game.Scripts.Monsters;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

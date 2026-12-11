@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Game.Scripts.UI
+namespace Game.Scripts.UI.Screen_UI
 {
     public class JumpscareUI : MonoBehaviour
     {

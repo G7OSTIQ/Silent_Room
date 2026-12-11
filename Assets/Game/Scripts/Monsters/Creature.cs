@@ -1,9 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Game.Scripts.Entities;
 using UnityEngine;
 
-namespace Game.Scripts.Entities
+namespace Game.Scripts.Monsters
 {
    [RequireComponent(typeof(Rigidbody))]
     public abstract class Creature : MonoBehaviour

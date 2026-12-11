@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.Scripts
+namespace Game.Scripts.Monsters
 {
     [CreateAssetMenu(fileName = "CreatureSettings", menuName = "Description_of_Creature_settings", order = 0)]
     public class CreatureSettings : ScriptableObject

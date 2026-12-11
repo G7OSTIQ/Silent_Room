@@ -2,7 +2,7 @@ using Game.Scripts.Managers;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Game.Scripts.UI
+namespace Game.Scripts.UI.Screen_UI
 {
     [RequireComponent(typeof(PanelRenderer))]
     public class GameOverUI : MonoBehaviour

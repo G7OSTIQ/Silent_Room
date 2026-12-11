@@ -2,6 +2,7 @@ using Game.Scripts.Entities;
 using Game.Scripts.Managers;
 using Game.Scripts.UI;
 using Game.Scripts.UI.score;
+using Game.Scripts.UI.Screen_UI;
 
 namespace Game.Scripts
 {
