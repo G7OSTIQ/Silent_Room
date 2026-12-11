@@ -4569,6 +4569,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 394ead9485764e108805e7ed189216ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.PlayerHiding
+  PlayermaxHideTime: 10
+  KickDmg: 2
 --- !u!1 &1769246176
 GameObject:
   m_ObjectHideFlags: 0
