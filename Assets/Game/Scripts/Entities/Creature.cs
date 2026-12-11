@@ -49,7 +49,7 @@ namespace Game.Scripts.Entities
             hasHitThisRush = false;
         }
         
-        protected void Finish()
+        protected void Finish() //removes the mob when finish
         {
             Finished?.Invoke();
             Destroy(gameObject);
@@ -72,7 +72,7 @@ namespace Game.Scripts.Entities
         }
         protected int HitDamage => settings.InstantKill ? int.MaxValue : settings.Damage;
         
-        private void OnTriggerEnter(Collider other)
+        protected virtual void OnTriggerEnter(Collider other) //Children can see it and they can replace it from override
         {
             if (hasHitThisRush)
                 return;

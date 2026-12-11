@@ -3801,12 +3801,13 @@ MonoBehaviour:
   - {fileID: 4202381212460664887, guid: cf831a5f1e9031e488d1f6f443071134, type: 3}
   - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
   - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
+  - {fileID: 7608877975985276627, guid: 468da61f9c709c44c80068a4115c6ffc, type: 3}
   creatureChance: 0.3
   fakeOutChance: 0.2
   warningTime: 3
   minRoomsBehind: 3
   maxRoomsBehind: 4
-  buffer: 4
+  buffer: 1
   warningEffects: {fileID: 1852493884}
   flyHeight: 1.5
 --- !u!1 &1515076175
