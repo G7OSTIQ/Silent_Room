@@ -15,8 +15,6 @@ namespace Game.Scripts.States
             Cursor.visible = false; // Hides the cursor
             Context.PlayerMovement.SetCanMove(true);
             Context.PlayerMovement.SetCanLook(true);
-
-            Debug.Log("State: Playing"); // TEST
         }
     }
 }

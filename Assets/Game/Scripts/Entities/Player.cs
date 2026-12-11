@@ -62,13 +62,13 @@ namespace Game.Scripts
 
         private void OnInteract(InputValue value)
         {
-            Debug.Log("E was pressed");
+            // for testing Debug.Log("E was pressed");
             interaction.Interact();
         }
 
         private void OnUnlock(InputValue value)
         {
-            Debug.Log("Unlock input"); 
+            // for testing Debug.Log("Unlock input"); 
             interaction.Unlock();
         }
         

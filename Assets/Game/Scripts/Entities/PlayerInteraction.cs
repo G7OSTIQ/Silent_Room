@@ -66,7 +66,6 @@ namespace Game.Scripts.Entities
 
         public void Unlock()
         {
-            Debug.Log("Trying to unlock: " + CurrentTarget);
             if (CurrentTarget is ILockable lockable)
             {
                 lockable.TryUnlock();

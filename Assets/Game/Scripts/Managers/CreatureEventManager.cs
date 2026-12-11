@@ -94,7 +94,7 @@ namespace Game.Scripts.Managers
                 if (bufferCounter >= buffer)
                     StartCoroutine(CreatureRoutine());
                 else
-                    Debug.Log($"Creature blocked by buffer {bufferCounter}/{buffer}"); // TEST
+                    Debug.Log($"Creature blocked by buffer {bufferCounter}/{buffer}"); 
             }
             else if (roll < creatureChance + fakeOutChance)
             {
@@ -108,7 +108,7 @@ namespace Game.Scripts.Managers
             creatureActive = true;
             Creature prefab = creaturePrefabs[Random.Range(0, creaturePrefabs.Count)]; // picks which creature is coming
             
-           //Debug.Log("Something is coming..."); // TEST
+           //Debug.Log("Something is coming. nahh"); 
            // yield return new WaitForSeconds(warningTime);
             yield return StartCoroutine(warningEffects.PlayRoutine(prefab.Settings.WarningTime));
             
@@ -125,8 +125,6 @@ namespace Game.Scripts.Managers
         private IEnumerator FakeOutRoutine()
         {
             creatureActive = true;  // Block other events while the fake warning plays
-            //Debug.Log("Fake-out!"); // to TEST
-
             // Same effects, same length as the real thing, so the player can't tell
             yield return StartCoroutine(warningEffects.PlayRoutine(warningTime));
             creatureActive = false;// if  nothing comes. Back to normal.
@@ -143,7 +141,6 @@ namespace Game.Scripts.Managers
         {
             Room newRoom = roomManager.CurrentRoom;
             activePath.AddRange(newRoom.GetPathWithoutStart());
-            Debug.Log("Creature follows into the new room"); // TEST
         }
     }
 }

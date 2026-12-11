@@ -50,7 +50,6 @@ namespace Game.Scripts.Managers
             Room newRoom = Instantiate(prefab, currentRoom.ExitPoint.position, currentRoom.ExitPoint.rotation);
             //When new room spawn and player is in this room the new room is now the current room.
             bool lockExit = Random.value < lockedDoorChance;
-            Debug.Log("Locked? " + lockExit + " | chance = " + lockedDoorChance);   // TEST
             newRoom.Setup(lockExit);
             currentRoom = newRoom;
             ListenToExitDoor(currentRoom);

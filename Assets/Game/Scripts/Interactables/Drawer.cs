@@ -95,15 +95,13 @@ namespace Game.Scripts.Interactables
             
             if (!hasItem)
             {
-                Debug.Log("The drawer is empty");
                 return;
             } // there is no item
             
 
             //Give the item to the player
             GameManager.Instance.Inventory.TryAdd(item, 1);
-            Debug.Log("Found a" + item); // tells what the item is
-
+            //Debug.Log("Found a" + item); // tells what the item is
             hasItem = false; //when player already opened it, it would give another item
             
         }

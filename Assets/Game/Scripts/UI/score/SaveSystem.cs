@@ -12,7 +12,7 @@ namespace Game.Scripts.UI.score
             string json = JsonUtility.ToJson(data, true);
             File.WriteAllText(FilePath, json);
 
-            Debug.Log("Saved to: " + FilePath); // TEST: to show shows where the file is
+            // where it's saved Debug.Log("Saved to: " + FilePath); // show shows where the file is
         }
         
         public static SaveuserData Load()

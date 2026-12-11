@@ -33,11 +33,10 @@ namespace Game.Scripts.Entities
             
             CurrentHealth = Mathf.Max(CurrentHealth - damage, 0);
             HealthChanged?.Invoke(CurrentHealth, MaxHealth);
-            Debug.Log("Ouch! HP: " + CurrentHealth); // TEST: delete later
+            // for testing Debug.Log("Ouch! HP: " + CurrentHealth);
             
             if (CurrentHealth == 0)
             {
-                Debug.Log("Player died"); // TEST: delete later
                 Died?.Invoke();
             }
         }
@@ -49,7 +48,6 @@ namespace Game.Scripts.Entities
             
             CurrentHealth = Mathf.Min(CurrentHealth + amount, maxHealth);
             HealthChanged?.Invoke(CurrentHealth, maxHealth);
-            Debug.Log("Healed! HP: " + CurrentHealth); // TEST: delete later
             return true;
         }
         
