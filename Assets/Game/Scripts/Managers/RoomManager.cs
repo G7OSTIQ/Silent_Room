@@ -65,25 +65,35 @@ namespace Game.Scripts.Managers
         private void RemoveOldRooms()
         {
 
+            if (activeRooms.Count <= maxRooms) return;
+            
+            Room oldroom = activeRooms.Dequeue();
+            Destroy(oldroom.gameObject);
+            Room RoomAhead = activeRooms.Peek();
+            RoomAhead.ExitDoor.Seal();
+
+
+            /*
             while (activeRooms.Count > maxRooms)
             {
-                
+
                 Room oldestRoom = activeRooms.Dequeue(); //takes the oldest room out of the front of the line
                 Room nextRoom = activeRooms.Peek();
                 Door doorBetween = oldestRoom.ExitDoor;
                 doorBetween.transform.SetParent(nextRoom.transform);
-                
+
                 doorBetween.Seal();
-                Destroy(oldestRoom.gameObject);
+                Destroy(oldestRoom.gameObject); a small bug where the room that got deleted will have an opening because of the front wall not being there
             }
-            
+            */
+
             /*
             while (activeRooms.Count > maxRooms)
             {
                 Room oldestRooms = activeRooms.Dequeue(); //takes the oldest room out of the front of the line
-                Destroy(oldestRooms.gameObject); //then deletes it 
+                Destroy(oldestRooms.gameObject); //then deletes it
             }
-            
+
             Room newOldestRoom = activeRooms.Peek();
             newOldestRoom.ExitDoor.Seal();
             */
