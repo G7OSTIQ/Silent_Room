@@ -3807,7 +3807,7 @@ MonoBehaviour:
   warningTime: 3
   minRoomsBehind: 3
   maxRoomsBehind: 4
-  buffer: 1
+  buffer: 4
   warningEffects: {fileID: 1852493884}
   flyHeight: 1.5
 --- !u!1 &1515076175
@@ -4459,7 +4459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d623f73822406a438380b2959c81e5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 10
+  speed: 6
   lookSensitivity: 0.15
   playerCamera: {fileID: 1245347317}
   maxLookAngle: 80
@@ -4795,6 +4795,7 @@ MonoBehaviour:
   exitPoint: {fileID: 1777666897}
   path: []
   exitDoor: {fileID: 2022182044}
+  turn: 0
 --- !u!4 &1870898477
 Transform:
   m_ObjectHideFlags: 0

@@ -2264,8 +2264,8 @@ Transform:
   m_GameObject: {fileID: 7902496785243457599}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 2.0076, z: 10.3658}
-  m_LocalScale: {x: 0.2, y: 4.015245, z: 22.260523}
+  m_LocalPosition: {x: 3, y: 2.0076, z: 10.4461}
+  m_LocalScale: {x: 0.2, y: 4.015245, z: 22.100246}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2234625491823029686}
@@ -2718,6 +2718,7 @@ MonoBehaviour:
   - {fileID: 6465417532076848637}
   - {fileID: 293646232741177415}
   exitDoor: {fileID: 8336835128086297940}
+  turn: 0
 --- !u!114 &1029864932952662396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2730,8 +2731,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20cbc1246293455abc9a261cc16b14a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.ItemSpawner
-  KeyChance: 0.2
-  survivalKitChance: 0.4
+  KeyChance: 0.02
+  survivalKitChance: 0.04
 --- !u!114 &7773842361922527290
 MonoBehaviour:
   m_ObjectHideFlags: 0

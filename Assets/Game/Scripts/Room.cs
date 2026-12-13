@@ -11,12 +11,14 @@ namespace Game.Scripts
         [SerializeField] private Transform exitPoint;
         [SerializeField] private Transform[] path;
         [SerializeField] private Door exitDoor;
+        [SerializeField] private int turn = 0;
         private Label itemLabel; // For HUD that will display the items
         private ItemSpawner itemSpawner;
         private FurnitureSpawner furnitureSpawner;
         
         public Transform ExitPoint => exitPoint;
         public Door ExitDoor => exitDoor;
+        public int Turn => turn;
 
         private void Awake()
         {

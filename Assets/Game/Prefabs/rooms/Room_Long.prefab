@@ -2747,6 +2747,7 @@ MonoBehaviour:
   - {fileID: 1815325179094202524}
   - {fileID: 6507998352099536147}
   exitDoor: {fileID: 8336835128086297940}
+  turn: 0
 --- !u!114 &1029864932952662396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2759,8 +2760,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20cbc1246293455abc9a261cc16b14a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.ItemSpawner
-  KeyChance: 0.2
-  survivalKitChance: 0.4
+  KeyChance: 0.02
+  survivalKitChance: 0.04
 --- !u!114 &7773842361922527290
 MonoBehaviour:
   m_ObjectHideFlags: 0

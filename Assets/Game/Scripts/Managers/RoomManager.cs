@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Game.Scripts.Interactables;
+using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -18,6 +19,7 @@ namespace Game.Scripts.Managers
         public event Action RoomSpawned;
         public event Action<int> RoomCountChanged;
         public Room CurrentRoom => currentRoom;
+        private int currentTurn = 0; // need this because there was a room loop issue
 
         private void Start() //currect room will be in the scene
         {
@@ -45,8 +47,7 @@ namespace Game.Scripts.Managers
 
         private void SpawnNextRoom()
         {
-            int index = Random.Range(0, roomPrefabs.Count);
-            Room prefab = roomPrefabs[index];
+            Room prefab = PickRoomPrefab(); //only pick the room that won't loop around
             Room newRoom = Instantiate(prefab, currentRoom.ExitPoint.position, currentRoom.ExitPoint.rotation);
             //When new room spawn and player is in this room the new room is now the current room.
             bool lockExit = Random.value < lockedDoorChance;
@@ -97,6 +98,25 @@ namespace Game.Scripts.Managers
             Room newOldestRoom = activeRooms.Peek();
             newOldestRoom.ExitDoor.Seal();
             */
+        }
+
+        private Room PickRoomPrefab() // Pick a random room that won't make the rooms face backwards as the loop issue
+        {
+            List<Room> allowedRooms = new List<Room>();
+
+            foreach (Room prefab in roomPrefabs)
+            {
+                int newTurn = currentTurn + prefab.Turn;
+                if (newTurn >= -1 && newTurn <= 1)
+                    allowedRooms.Add(prefab);
+            }
+            
+            if(allowedRooms.Count == 0)
+                allowedRooms = roomPrefabs;
+            
+            Room chosenRoom = allowedRooms[Random.Range(0, allowedRooms.Count)];
+            currentTurn += chosenRoom.Turn;
+            return chosenRoom;
         }
         
         public List<Vector3> GetCreaturePath(int roomsBehindPlayer, float height)
