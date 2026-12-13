@@ -62,7 +62,7 @@ namespace Game.Scripts.UI
             if (current <= 1)
                 return ledRed; //if hp is 1 or less picks colour red
 
-            if (current <= max / 2)
+            if (current <= 2)
                 return ledYellow; //if hp is 2 or less then pick yellow
 
             return ledGreen; //else above green
