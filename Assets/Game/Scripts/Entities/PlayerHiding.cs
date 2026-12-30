@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace Game.Scripts.Entities
 {
@@ -17,12 +19,16 @@ namespace Game.Scripts.Entities
         [SerializeField] private int KickDmg = 2;
         private PlayerHealth health;
         private Coroutine Timerroutine;
+        [SerializeField] private Volume VignetteVol;
+        [SerializeField] private float maxVignette = 0.6f; //For the vignette effect
+        private Vignette vignette;
         
         private void Awake()
         {
             movement = GetComponent<PlayerMovement>();
             controller = GetComponent<CharacterController>();
             health = GetComponent<PlayerHealth>();
+            VignetteVol.profile.TryGet(out vignette);
         }
         
         public void Hide(HidingSpot spot)
@@ -55,6 +61,15 @@ namespace Game.Scripts.Entities
             movement.SetCanMove(true);
             IsHiding = false;
             currentSpot = null;
+            SetVignette(0f); //if the player is out then set the effect to 0
+        }
+        
+        private void SetVignette(float amount)
+        {
+            if (vignette == null) 
+                return;   
+            
+            vignette.intensity.value = amount;
         }
         
         private void MoveTo(Transform target)
@@ -69,7 +84,18 @@ namespace Game.Scripts.Entities
 
         private IEnumerator HideTimer()
         {
-            yield return new WaitForSeconds(PlayermaxHideTime);
+            float timer = 0f;
+            
+            
+            while (timer < PlayermaxHideTime)
+            {
+                timer += Time.deltaTime;
+                float progress = timer / PlayermaxHideTime; //from 0 to 1 of the hidden timer
+                SetVignette(progress * maxVignette);
+                yield return null;
+            }
+            
+           // yield return new WaitForSeconds(PlayermaxHideTime);
             Timerroutine = null; //run out of time get out
             Leave();
             health.TakeDamage(KickDmg); // player takes dmg

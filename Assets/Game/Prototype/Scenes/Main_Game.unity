@@ -1965,6 +1965,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 603518323}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &621139674
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 621139676}
+  - component: {fileID: 621139675}
+  m_Layer: 0
+  m_Name: Vignette
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &621139675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621139674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 6347aea9eaf115f44baa1804fbf387cb, type: 2}
+--- !u!4 &621139676
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621139674}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 24.865343, y: 4.271114, z: 30.854103}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &675779663
 GameObject:
   m_ObjectHideFlags: 0
@@ -3042,7 +3091,7 @@ MonoBehaviour:
   - {fileID: 3094527806398192275, guid: 92a322527eeb2d04fbd452a01977b7b6, type: 3}
   - {fileID: 3094527806398192275, guid: 186674822e85aa344bc23ab16f16e105, type: 3}
   - {fileID: 3094527806398192275, guid: b7b48e0307d8ab74686e065b8c7ee206, type: 3}
-  maxRooms: 6
+  maxRooms: 4
   lockedDoorChance: 0.4
 --- !u!1 &1072495114
 GameObject:
@@ -3363,7 +3412,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -4571,7 +4620,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.PlayerHiding
   PlayermaxHideTime: 10
-  KickDmg: 2
+  KickDmg: 1
+  VignetteVol: {fileID: 621139675}
+  maxVignette: 0.8
 --- !u!1 &1769246176
 GameObject:
   m_ObjectHideFlags: 0
@@ -5842,3 +5893,4 @@ SceneRoots:
   - {fileID: 1334902508}
   - {fileID: 87725270}
   - {fileID: 86378301}
+  - {fileID: 621139676}
