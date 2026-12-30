@@ -13,6 +13,7 @@ namespace Game.Scripts.Entities
         [SerializeField] private float lookSensitivity = 0.1f; // the speed of the mouse
         [SerializeField] private Transform playerCamera;
         [SerializeField] private float maxLookAngle = 80f; //How far the player can view
+        private float verticalVelocity;  
 
         
         private CharacterController controller;
@@ -32,6 +33,11 @@ namespace Game.Scripts.Entities
             
             var movement = transform.forward * direction.y + transform.right * direction.x; 
             movement = movement * speed;
+            
+            if (controller.isGrounded && verticalVelocity < 0f) //To check if the player is on the floor/ground else the player will end up floating 
+                verticalVelocity = -2f;
+            verticalVelocity += Physics.gravity.y * Time.deltaTime;
+            movement.y = verticalVelocity;
             
             controller.Move(movement * Time.deltaTime);
         }
