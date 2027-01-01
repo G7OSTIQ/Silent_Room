@@ -616,6 +616,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 316483470584473652, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
+      propertyPath: m_Range
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 316483470584473652, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
+      propertyPath: m_Intensity
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828880266945391585, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
+      propertyPath: m_Range
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828880266945391585, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
+      propertyPath: m_Intensity
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2234625491823029686, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
       propertyPath: m_LocalPosition.x
       value: 20.067549
@@ -655,6 +671,22 @@ PrefabInstance:
     - target: {fileID: 2234625491823029686, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5163971168877604310, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
+      propertyPath: m_Range
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5163971168877604310, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
+      propertyPath: m_Intensity
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5382862974222930357, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
+      propertyPath: m_Range
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5382862974222930357, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
+      propertyPath: m_Intensity
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 9050034269420426524, guid: fcca4646e63517a44815bdbe61b71695, type: 3}
       propertyPath: m_Name
