@@ -22,6 +22,8 @@ namespace Game.Scripts.Entities
         [SerializeField] private Volume VignetteVol;
         [SerializeField] private float maxVignette = 0.6f; //For the vignette effect
         private Vignette vignette;
+        private float baseVignette;
+        
         
         private void Awake()
         {
@@ -29,6 +31,8 @@ namespace Game.Scripts.Entities
             controller = GetComponent<CharacterController>();
             health = GetComponent<PlayerHealth>();
             VignetteVol.profile.TryGet(out vignette);
+            if (vignette != null)
+                baseVignette = vignette.intensity.value; //Remember the vignette value amount
         }
         
         public void Hide(HidingSpot spot)
@@ -61,7 +65,8 @@ namespace Game.Scripts.Entities
             movement.SetCanMove(true);
             IsHiding = false;
             currentSpot = null;
-            SetVignette(0f); //if the player is out then set the effect to 0
+            // SetVignette(0f); //if the player is out then set the effect to 0
+            SetVignette(baseVignette); // goes back to normal but not 0
         }
         
         private void SetVignette(float amount)
@@ -91,7 +96,8 @@ namespace Game.Scripts.Entities
             {
                 timer += Time.deltaTime;
                 float progress = timer / PlayermaxHideTime; //from 0 to 1 of the hidden timer
-                SetVignette(progress * maxVignette);
+                //SetVignette(progress * maxVignette);
+                SetVignette(Mathf.Lerp(baseVignette, maxVignette, progress));
                 yield return null;
             }
             
