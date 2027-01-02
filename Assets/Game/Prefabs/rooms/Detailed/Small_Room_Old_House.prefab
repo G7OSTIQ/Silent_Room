@@ -233,8 +233,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20cbc1246293455abc9a261cc16b14a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Content.ItemSpawner
-  KeyChance: 0.2
-  survivalKitChance: 0.4
+  KeyChance: 0.02
+  survivalKitChance: 0.04
 --- !u!1 &1047805400380765152
 GameObject:
   m_ObjectHideFlags: 0
