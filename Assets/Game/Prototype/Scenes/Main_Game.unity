@@ -808,17 +808,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &132668661 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3489498068798712802, guid: 1e254ec738e31784faf102554840d837, type: 3}
-  m_PrefabInstance: {fileID: 1051276868311003856}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68b0d1d34f874ab1828ab1c62a776a43, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Room
 --- !u!1 &191615708
 GameObject:
   m_ObjectHideFlags: 0
@@ -3315,12 +3304,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a3fd5b7fe644faaa7cea46d37167097, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.RoomManager
-  startRoom: {fileID: 132668661}
+  startRoom: {fileID: 1294030683}
   roomPrefabs:
+  - {fileID: 3489498068798712802, guid: 268f776108263bf4599134d55cc37e19, type: 3}
+  - {fileID: 3489498068798712802, guid: 65bc5c78ade2518408dca64896e202b8, type: 3}
+  - {fileID: 3489498068798712802, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
   - {fileID: 3489498068798712802, guid: 1e254ec738e31784faf102554840d837, type: 3}
-  - {fileID: 3489498068798712802, guid: 1e254ec738e31784faf102554840d837, type: 3}
-  - {fileID: 3489498068798712802, guid: 1e254ec738e31784faf102554840d837, type: 3}
-  - {fileID: 3489498068798712802, guid: 1e254ec738e31784faf102554840d837, type: 3}
+  - {fileID: 3489498068798712802, guid: 41a7b0d1f4539d44dbaf110d5171aff6, type: 3}
   maxRooms: 4
   lockedDoorChance: 0.4
 --- !u!1 &1072495114
@@ -3905,6 +3895,82 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1278058264}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1294030682
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 493174980923466597, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_Name
+      value: Small_Room_BR
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -27.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7518373068654735659, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: KeyChance
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 7518373068654735659, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      propertyPath: survivalKitChance
+      value: 0.04
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+--- !u!114 &1294030683 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3489498068798712802, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+  m_PrefabInstance: {fileID: 1294030682}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68b0d1d34f874ab1828ab1c62a776a43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Room
 --- !u!1 &1334902506
 GameObject:
   m_ObjectHideFlags: 0
@@ -4207,16 +4273,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.CreatureEventManager
   roomManager: {fileID: 984098469}
   creaturePrefabs:
+  - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
   - {fileID: 4202381212460664887, guid: cf831a5f1e9031e488d1f6f443071134, type: 3}
   - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
-  - {fileID: 4809587042729008274, guid: 4f7e4a958da4c6f4d98b2331722e71eb, type: 3}
   - {fileID: 7608877975985276627, guid: 468da61f9c709c44c80068a4115c6ffc, type: 3}
-  creatureChance: 1
-  fakeOutChance: 0.2
+  creatureChance: 0.3
+  fakeOutChance: 0.1
   warningTime: 3
   minRoomsBehind: 2
   maxRoomsBehind: 3
-  buffer: 0
+  buffer: 4
   warningEffects: {fileID: 1852493884}
   flyHeight: 1.5
 --- !u!1 &1515076175
@@ -4953,7 +5019,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d623f73822406a438380b2959c81e5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 6
+  speed: 10
   lookSensitivity: 0.04
   playerCamera: {fileID: 1537931671}
   maxLookAngle: 80
@@ -6166,6 +6232,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Small_room_bR
       objectReference: {fileID: 0}
+    - target: {fileID: 493174980923466597, guid: 1e254ec738e31784faf102554840d837, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 555962642768022151, guid: 1e254ec738e31784faf102554840d837, type: 3}
       propertyPath: m_LocalPosition.x
       value: -27.72852
@@ -6504,3 +6574,4 @@ SceneRoots:
   - {fileID: 2041921731}
   - {fileID: 929542101}
   - {fileID: 1051276868311003856}
+  - {fileID: 1294030682}
