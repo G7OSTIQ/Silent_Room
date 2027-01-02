@@ -17,4 +17,4 @@ MonoBehaviour:
   creatureName: Rush
   instantKill: 0
   numberOfRushes: 1
-  warningTime: 7
+  warningTime: 5

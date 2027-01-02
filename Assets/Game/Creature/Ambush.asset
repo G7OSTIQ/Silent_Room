@@ -17,4 +17,4 @@ MonoBehaviour:
   creatureName: Ambush
   instantKill: 0
   numberOfRushes: 5
-  warningTime: 5
+  warningTime: 7
