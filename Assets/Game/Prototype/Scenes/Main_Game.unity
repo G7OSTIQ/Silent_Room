@@ -225,7 +225,7 @@ Transform:
   m_GameObject: {fileID: 25783421}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.11, y: 1.835, z: 25.55}
+  m_LocalPosition: {x: 20.11, y: -14.43, z: 25.55}
   m_LocalScale: {x: 6.1821456, y: 4.0881, z: 0.1737}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2712,7 +2712,7 @@ Transform:
   m_GameObject: {fileID: 784688380}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.15, y: -0, z: 33.93}
+  m_LocalPosition: {x: 18.15, y: -6.32, z: 33.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3171,11 +3171,11 @@ Transform:
   m_GameObject: {fileID: 929542100}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.0000059604645, z: -0, w: -1}
-  m_LocalPosition: {x: -27.83, y: 1.58, z: 11.53}
+  m_LocalPosition: {x: -0.15999985, y: 1.58, z: 0.13999939}
   m_LocalScale: {x: 9.490939, y: 3.802092, z: 0.30004922}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1294030686}
   m_LocalEulerAnglesHint: {x: 0, y: -359.999, z: 0}
 --- !u!65 &929542102
 BoxCollider:
@@ -3311,6 +3311,9 @@ MonoBehaviour:
   - {fileID: 3489498068798712802, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
   - {fileID: 3489498068798712802, guid: 1e254ec738e31784faf102554840d837, type: 3}
   - {fileID: 3489498068798712802, guid: 41a7b0d1f4539d44dbaf110d5171aff6, type: 3}
+  - {fileID: 3489498068798712802, guid: a055c5d3a025bab4ab69bcff95381dc0, type: 3}
+  - {fileID: 3489498068798712802, guid: a0bf3b92124c7824bbb4399114ce4536, type: 3}
+  - {fileID: 3094527806398192275, guid: 186674822e85aa344bc23ab16f16e105, type: 3}
   maxRooms: 4
   lockedDoorChance: 0.4
 --- !u!1 &1072495114
@@ -3957,7 +3960,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 929542101}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
 --- !u!114 &1294030683 stripped
@@ -3971,6 +3977,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68b0d1d34f874ab1828ab1c62a776a43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Room
+--- !u!4 &1294030686 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 555962642768022151, guid: 11729b1e3315b6e47b70dd0ddecce9f8, type: 3}
+  m_PrefabInstance: {fileID: 1294030682}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1334902506
 GameObject:
   m_ObjectHideFlags: 0
@@ -5019,7 +5030,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d623f73822406a438380b2959c81e5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 10
+  speed: 7
   lookSensitivity: 0.04
   playerCamera: {fileID: 1537931671}
   maxLookAngle: 80
@@ -6572,6 +6583,5 @@ SceneRoots:
   - {fileID: 621139676}
   - {fileID: 1583103836}
   - {fileID: 2041921731}
-  - {fileID: 929542101}
   - {fileID: 1051276868311003856}
   - {fileID: 1294030682}
