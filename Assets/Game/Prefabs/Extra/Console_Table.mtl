@@ -1,0 +1,5 @@
+newmtl Wood
+Kd 0.42 0.17 0.12
+
+newmtl Handle
+Kd 0.75 0.62 0.30
